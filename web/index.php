@@ -12,6 +12,7 @@ $dbName = getenv( "DB_NAME" );
 echo $dbName . PHP_EOL;
 
 $connection = mysqli_connect( $dbHost, $dbUser, $dbPass, $dbName );
+print_r($connection);
 
 if ( !empty( $_SERVER["HTTP_CLIENT_IP"] ) ) {
     $ip_address = $_SERVER["HTTP_CLIENT_IP"];
@@ -21,5 +22,6 @@ if ( !empty( $_SERVER["HTTP_CLIENT_IP"] ) ) {
     $ip_address = $_SERVER["REMOTE_ADDR"];
 }
 
+echo $ip_address . PHP_EOL;
+
 mysqli_query( $connection, "INSERT INTO IpLogs (Ip) VALUES ($ip_address)" );
-echo ".";
