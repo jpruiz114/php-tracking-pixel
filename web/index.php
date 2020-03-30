@@ -24,4 +24,4 @@ if ( !empty( $_SERVER["HTTP_CLIENT_IP"] ) ) {
 
 echo $ip_address . PHP_EOL;
 
-mysqli_query( $connection, "INSERT INTO IpLogs (Ip) VALUES (" . $ip_address . ")" );
+mysqli_query( $connection, "INSERT INTO IpLogs (Ip) VALUES ('" . $ip_address . "')" );
