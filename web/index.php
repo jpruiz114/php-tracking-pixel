@@ -1,5 +1,17 @@
 <?php
-$connection = mysqli_connect( getenv( "DB_HOST" ), getenv( "DB_USER" ), getenv( "DB_PASS" ), getenv( "DB_NAME" ) );
+$dbHost = getenv( "DB_HOST" );
+echo $dbHost . PHP_EOL;
+
+$dbUser = getenv( "DB_USER" );
+echo $dbUser . PHP_EOL;
+
+$dbPass = getenv( "DB_PASS" );
+echo $dbPass . PHP_EOL;
+
+$dbName = getenv( "DB_NAME" );
+echo $dbName . PHP_EOL;
+
+$connection = mysqli_connect( $dbHost, $dbUser, $dbPass, $dbName );
 
 if ( !empty( $_SERVER["HTTP_CLIENT_IP"] ) ) {
     $ip_address = $_SERVER["HTTP_CLIENT_IP"];
