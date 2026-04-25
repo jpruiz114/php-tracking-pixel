@@ -57,7 +57,7 @@ From the repository root, with [Docker](https://docs.docker.com/get-docker/) ins
 docker compose up --build
 ```
 
-- **App:** [http://localhost:8080/image.php](http://localhost:8080/image.php) (tracking pixel) or [http://localhost:8080/](http://localhost:8080/) (rewrite to `index.php`).
+- **App:** [http://localhost:8081/image.php](http://localhost:8081/image.php) (tracking pixel) or [http://localhost:8081/](http://localhost:8081/) (rewrite to `index.php`).
 - **MySQL:** `localhost:3306`, database `iplogs`, user `iplogs` / password `iplogs` (see `docker-compose.yml`; change defaults before any non-local use).
 
 The **php-tracking-pixel** `web` image runs **PHP 8.5 + Apache**, enables **PDO MySQL** and **`mod_rewrite`**, and the entrypoint runs **`composer install`** on each start so a bind-mounted tree always gets `vendor/`.
@@ -75,6 +75,36 @@ To run a one-off command without using the custom entrypoint (faster when the st
 docker compose run --rm --entrypoint composer web install --no-interaction --no-ansi --prefer-dist
 docker compose run --rm --entrypoint php web -l src/IpLogWriter.php
 ```
+
+#### Verifying loads (query `IpLogs`)
+
+Each successful log write inserts a row into **`IpLogs`** (`Ip`, plus `id` and `created_at` from the Docker init script). Generate traffic first, for example by opening [http://localhost:8081/image.php](http://localhost:8081/image.php) or [http://localhost:8081/](http://localhost:8081/) in a browser.
+
+**From the DB container** (no local MySQL client required), from the repository root:
+
+```bash
+docker compose exec db mysql -uiplogs -piplogs iplogs -e "SELECT id, Ip, created_at FROM IpLogs ORDER BY id DESC LIMIT 20;"
+```
+
+**Interactive MySQL shell** inside the container:
+
+```bash
+docker compose exec db mysql -uiplogs -piplogs iplogs
+```
+
+Then run SQL such as:
+
+```sql
+SELECT id, Ip, created_at FROM IpLogs ORDER BY id DESC LIMIT 20;
+```
+
+**From your host** (if you have the `mysql` client installed and nothing else is bound to host port `3306`):
+
+```bash
+mysql -h 127.0.0.1 -P 3306 -u iplogs -piplogs iplogs -e "SELECT id, Ip, created_at FROM IpLogs ORDER BY id DESC LIMIT 20;"
+```
+
+Credentials and database name match **`docker-compose.yml`** (`iplogs` / `iplogs` / `iplogs`). If inserts never appear, check **`docker compose ps`**, hit **`/image.php`** again, and inspect **`docker compose logs web`** for lines prefixed with **`[php-tracking-pixel]`**. The `iplogs` database and table are created on **first** MySQL volume initialization; if you changed init SQL after data already existed, use a fresh volume (**`docker compose down -v`**, which **deletes** stored rows) before bringing the stack up again.
 
 ## If you need real analytics or security telemetry
 
