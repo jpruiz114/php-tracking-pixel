@@ -13,12 +13,11 @@ if ($contents === false) {
     exit;
 }
 
-$expires = 14 * 60 * 60 * 24;
-
+// Avoid long-lived caching: cached pixels never hit PHP, so loads would not be logged again.
 header('Content-Type: image/png');
 header('Content-Length: ' . (string) strlen($contents));
-header('Cache-Control: public', true);
-header('Pragma: public', true);
-header('Expires: ' . gmdate('D, d M Y H:i:s', time() + $expires) . ' GMT', true);
+header('Cache-Control: no-store, private');
+header('Pragma: no-cache');
+header('Expires: Thu, 01 Jan 1970 00:00:00 GMT');
 
 echo $contents;

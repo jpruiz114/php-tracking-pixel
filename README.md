@@ -22,7 +22,7 @@ If you deploy something like this in the real world, you are responsible for com
 | Path | Behavior |
 |------|------------|
 | `web/index.php` | Includes the logger; responds after logging (via rewrite from `.htaccess`). |
-| `web/image.php` | Logs, then returns a PNG with cache headers (`assets/horizontal-bar-v1.png`). |
+| `web/image.php` | Logs, then returns a PNG (`assets/horizontal-bar-v1.png`) with **`Cache-Control: no-store`** so each request hits PHP (long browser cache would skip logging on repeat views). |
 | `web/includes/store-ip-in-db.php` | Loads Composer autoload, calls `PhpTrackingPixel\IpLogWriter`, catches errors to `error_log` (prefix `php-tracking-pixel`). |
 | `src/ClientIpResolver.php` | `PhpTrackingPixel\ClientIpResolver` — derives one validated IP from `$_SERVER` (see code for header precedence). |
 | `src/IpLogWriter.php` | `PhpTrackingPixel\IpLogWriter` — opens PDO from env vars and runs `INSERT INTO IpLogs (Ip) VALUES (:ip)`. |
