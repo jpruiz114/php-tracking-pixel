@@ -1,17 +1,25 @@
 <?php
-$dbHost = getenv( "DB_HOST" );
-$dbUser = getenv( "DB_USER" );
-$dbPass = getenv( "DB_PASS" );
-$dbName = getenv( "DB_NAME" );
 
-$connection = mysqli_connect( $dbHost, $dbUser, $dbPass, $dbName );
+declare(strict_types=1);
 
-if ( !empty( $_SERVER["HTTP_CLIENT_IP"] ) ) {
-    $ip_address = $_SERVER["HTTP_CLIENT_IP"];
-} elseif ( !empty( $_SERVER["HTTP_X_FORWARDED_FOR"] ) ) {
-    $ip_address = $_SERVER["HTTP_X_FORWARDED_FOR"];
-} else {
-    $ip_address = $_SERVER["REMOTE_ADDR"];
+/**
+ * Educational demo only — not for production. See repository README.md.
+ */
+
+use PhpTrackingPixel\IpLogWriter;
+
+$autoload = dirname(__DIR__, 2) . '/vendor/autoload.php';
+
+try {
+    if (!is_file($autoload)) {
+        throw new \RuntimeException(
+            'Composer autoload not found. From the repository root, run: composer install (see README).',
+        );
+    }
+
+    require_once $autoload;
+
+    IpLogWriter::logRequestIpFromEnv();
+} catch (\Throwable $e) {
+    error_log('[php-tracking-pixel] ' . $e->getMessage());
 }
-
-mysqli_query( $connection, "INSERT INTO IpLogs (Ip) VALUES ('" . $ip_address . "')" );
