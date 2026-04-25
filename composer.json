@@ -1,1 +1,16 @@
-{}
+{
+  "name": "jeanpaulruiz/php-tracking-pixel",
+  "description": "php-tracking-pixel — minimal PHP tracking-pixel request flow (PHP 8.5+)",
+  "license": "MIT",
+  "require": {
+    "php": "^8.5"
+  },
+  "autoload": {
+    "psr-4": {
+      "PhpTrackingPixel\\": "src/"
+    }
+  },
+  "config": {
+    "sort-packages": true
+  }
+}

@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/ip-tracking.iml" filepath="$PROJECT_DIR$/.idea/ip-tracking.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/php-tracking-pixel.iml" filepath="$PROJECT_DIR$/.idea/php-tracking-pixel.iml" />
     </modules>
   </component>
 </project>

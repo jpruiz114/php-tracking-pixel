@@ -1,1 +1,27 @@
+# Environment and secrets
 .env
+.env.*
+
+# Composer
+/vendor/
+
+# JetBrains / PhpStorm / IntelliJ
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# VS Code (local overrides; keep if you prefer committing shared settings)
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs and caches
+*.log
+.phpunit.result.cache
+.php-cs-fixer.cache
+
+# Optional local Docker overrides
+docker-compose.override.yml

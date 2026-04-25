@@ -1,2 +1,5 @@
 <?php
-include __DIR__ . "/includes/store-ip-in-db.php";
+
+declare(strict_types=1);
+
+require_once __DIR__ . '/includes/store-ip-in-db.php';
